@@ -726,10 +726,11 @@ export default {
 
                     event.preventDefault();
                 } else {
-                    if (this.focusedOptionIndex !== -1) {
-                        this.onOptionSelect(event, this.visibleOptions[this.focusedOptionIndex]);
-                    }
-
+                    // Do not select/deselect the focused option on Tab. Tab is meant to
+                    // move focus away from the control, while Enter/Space handle selection.
+                    // Calls to onOptionSelect here would undesirably toggle the focused
+                    // option when the panel is closed (autoOptionFocus) or when the panel
+                    // has no focusable elements (Fixes #8604).
                     this.overlayVisible && this.hide(this.filter);
                 }
             }
